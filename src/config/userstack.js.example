@@ -1,0 +1,13 @@
+const userstackOptions = ''
+  
+/*
+** !! USERSTACK FREE PLAN does not support HTTPS Encryption !!
+*/
+const userstackAPIfreePlan = ``
+
+const userstackAPIpremiumPlan = ``
+
+export default {
+  userstackAPIfreePlan,
+  userstackAPIpremiumPlan
+}
