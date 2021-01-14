@@ -1,46 +1,36 @@
+import { feUrl } from '../../config/api'
+
+const privateUrl = 'sistema'
+
 const linksData = [
   {
-    title: 'Docs',
-    caption: 'quasar.dev',
-    icon: 'school',
-    link: 'https://quasar.dev'
+    title: 'Dashboard',
+    caption: 'Pagina inicial',
+    icon: 'blur_linear',
+    link: `${feUrl}${privateUrl}/dashboard`
   },
   {
-    title: 'Github',
-    caption: 'github.com/quasarframework',
-    icon: 'code',
-    link: 'https://github.com/quasarframework'
+    title: 'Perfil',
+    caption: 'A sua empresa',
+    icon: 'store_mall_directory',
+    link: `${feUrl}${privateUrl}/perfil`
   },
   {
-    title: 'Discord Chat Channel',
-    caption: 'chat.quasar.dev',
-    icon: 'chat',
-    link: 'https://chat.quasar.dev'
+    title: 'Trilhas',
+    caption: 'As suas trilhas',
+    icon: 'edit_road',
+    link: `${feUrl}${privateUrl}/trilhas`
   },
   {
-    title: 'Forum',
-    caption: 'forum.quasar.dev',
-    icon: 'record_voice_over',
-    link: 'https://forum.quasar.dev'
-  },
-  {
-    title: 'Twitter',
-    caption: '@quasarframework',
-    icon: 'rss_feed',
-    link: 'https://twitter.quasar.dev'
-  },
-  {
-    title: 'Facebook',
-    caption: '@QuasarFramework',
-    icon: 'public',
-    link: 'https://facebook.quasar.dev'
-  },
-  {
-    title: 'Quasar Awesome',
-    caption: 'Community Quasar projects',
-    icon: 'favorite',
-    link: 'https://awesome.quasar.dev'
+    title: 'Lista talentos',
+    caption: 'Talentos nas suas trilhas',
+    icon: 'supervisor_account',
+    link: `${feUrl}${privateUrl}/talentos`
   }
 ]
+
+// if business/perm_identity
+// linear_scale/edit_road
+// person_search/supervisor_account
 
 export default linksData

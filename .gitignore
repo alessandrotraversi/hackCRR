@@ -31,3 +31,8 @@ yarn-error.log*
 *.ntvs*
 *.njsproj
 *.sln
+
+/src/config/api.js
+/src/config/firebase.js
+/src/config/permission.js
+/src/config/userstack.js

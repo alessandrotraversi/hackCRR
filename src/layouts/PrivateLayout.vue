@@ -12,10 +12,8 @@
         />
 
         <q-toolbar-title>
-          Quasar App
+          Nome do Aplicativo
         </q-toolbar-title>
-
-        <div>Quasar v{{ $q.version }}</div>
       </q-toolbar>
     </q-header>
 
@@ -25,13 +23,25 @@
       bordered
       content-class="bg-grey-1"
     >
+      <q-card class="my-card q-mb-lg">
+        <q-card-section>
+          <div class="text-h6 q-mb-xs">{{empresa.name}}</div>
+          <div class="row no-wrap items-center">
+            <q-rating size="18px"
+              v-model="empresa.rating"
+              :max="5"
+              color="primary"
+              icon="star_border"
+              icon-selected="star"
+              icon-half="star_half"
+            />
+            <span class="text-caption text-grey q-ml-sm">{{empresa.rating}} ({{empresa.votes}})</span>
+          </div>
+        </q-card-section>
+
+        <img :src="empresa.imgUrls[0]" :alt="empresa.name">
+      </q-card>
       <q-list>
-        <q-item-label
-          header
-          class="text-grey-8"
-        >
-          Essential Links
-        </q-item-label>
         <EssentialLink
           v-for="link in privateLinks"
           :key="link.title"
@@ -57,7 +67,13 @@ export default {
   data () {
     return {
       leftDrawerOpen: false,
-      privateLinks: componentsModule.privateLinks
+      privateLinks: componentsModule.privateLinks,
+      empresa: {
+        name: 'Nome da Empresa',
+        rating: 4.5,
+        votes: 50,
+        imgUrls: ['https://cdn.quasar.dev/img/mountains.jpg']
+      }
     }
   }
 }
