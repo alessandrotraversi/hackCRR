@@ -69,7 +69,7 @@ export default {
       leftDrawerOpen: false,
       privateLinks: componentsModule.privateLinks,
       empresa: {
-        name: 'Nome da Empresa',
+        name: 'Empresa tech',
         rating: 4.5,
         votes: 50,
         imgUrls: ['https://cdn.quasar.dev/img/mountains.jpg']

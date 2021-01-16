@@ -4,18 +4,6 @@ const privateUrl = 'sistema'
 
 const linksData = [
   {
-    title: 'Dashboard',
-    caption: 'Pagina inicial',
-    icon: 'blur_linear',
-    link: `${feUrl}${privateUrl}/dashboard`
-  },
-  {
-    title: 'Perfil',
-    caption: 'A sua empresa',
-    icon: 'store_mall_directory',
-    link: `${feUrl}${privateUrl}/perfil`
-  },
-  {
     title: 'Trilhas',
     caption: 'As suas trilhas',
     icon: 'edit_road',
@@ -26,6 +14,12 @@ const linksData = [
     caption: 'Talentos nas suas trilhas',
     icon: 'supervisor_account',
     link: `${feUrl}${privateUrl}/talentos`
+  },
+  {
+    title: 'Perfil',
+    caption: 'A sua empresa',
+    icon: 'store_mall_directory',
+    link: `${feUrl}${privateUrl}/perfil`
   }
 ]
 
