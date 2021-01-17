@@ -4,7 +4,6 @@
       <q-toolbar-title>
         <h1 class="text-h2">{{pageTitle}}</h1>
         <q-breadcrumbs active-color="primary" style="font-size: 0.8rem">
-          <q-breadcrumbs-el label="Dashboard" icon="blur_linear" />
           <q-breadcrumbs-el :label="pageSection" :icon="pageIcon" />
           <q-breadcrumbs-el :label="pageDescription" />
         </q-breadcrumbs>
@@ -126,9 +125,9 @@ export default {
       userList: [
         {
           id: 1,
-          name: 'Leonardo',
-          surname: 'DAlessandro',
-          category: 'Joven Trainee',
+          name: 'Ana',
+          surname: 'Luíza',
+          category: 'Jovem Aprendiz',
           about: '',
           imgUrls: ['https://cdn.quasar.dev/img/avatar.png'],
           rails: {
@@ -139,8 +138,8 @@ export default {
         {
           id: 2,
           name: 'Leonardo',
-          surname: 'DAlessandro 2',
-          category: 'Jovem Aprendiz',
+          surname: 'DAlessandro',
+          category: 'Joven Trainee',
           imgUrls: ['https://cdn.quasar.dev/img/avatar.png'],
           rails: {
             active: 4,

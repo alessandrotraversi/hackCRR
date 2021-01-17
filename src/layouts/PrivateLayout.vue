@@ -12,7 +12,7 @@
         />
 
         <q-toolbar-title>
-          Nome do Aplicativo
+          Difere-ai
         </q-toolbar-title>
       </q-toolbar>
     </q-header>
@@ -39,7 +39,8 @@
           </div>
         </q-card-section>
 
-        <img :src="empresa.imgUrls[0]" :alt="empresa.name">
+        <!--<img :src="empresa.imgUrls[0]" :alt="empresa.name">-->
+        <img src="~assets/quasar-logo-full.svg" :alt="empresa.name" />
       </q-card>
       <q-list>
         <EssentialLink
@@ -69,10 +70,10 @@ export default {
       leftDrawerOpen: false,
       privateLinks: componentsModule.privateLinks,
       empresa: {
-        name: 'Empresa tech',
+        name: 'Code4You',
         rating: 4.5,
         votes: 50,
-        imgUrls: ['https://cdn.quasar.dev/img/mountains.jpg']
+        imgUrls: ['https://drive.google.com/file/d/1Db9gfrpKz0EUXe2fhqVsjAe76N3HgKBC/view?usp=sharing']
       }
     }
   }

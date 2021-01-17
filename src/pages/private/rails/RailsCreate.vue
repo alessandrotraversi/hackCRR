@@ -4,7 +4,6 @@
       <q-toolbar-title>
         <h1 class="text-h2">{{pageTitle}}</h1>
         <q-breadcrumbs active-color="primary" style="font-size: 0.8rem">
-          <q-breadcrumbs-el label="Dashboard" icon="blur_linear" />
           <q-breadcrumbs-el :label="pageSection" :icon="pageIcon" />
           <q-breadcrumbs-el :label="pageDescription" />
         </q-breadcrumbs>
@@ -212,7 +211,7 @@
             <div v-if="hItem.details">
               <q-btn
                 v-for="(link, index) in hItem.details.links" :key="index"
-                flat rounded color="primary" class="q-dmr-sm"
+                outline rounded color="primary" class="q-dmr-sm"
                 type="a" :href="link.url" target="_blank" :label="link.text" />
             </div>
           </q-timeline-entry>

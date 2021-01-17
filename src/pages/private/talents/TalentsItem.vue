@@ -4,7 +4,6 @@
       <q-toolbar-title>
         <h1 class="text-h2">{{pageTitle}}</h1>
         <q-breadcrumbs active-color="primary" style="font-size: 0.8rem">
-          <q-breadcrumbs-el label="Dashboard" icon="blur_linear" />
           <q-breadcrumbs-el :label="pageSection" :icon="pageIcon" />
           <q-breadcrumbs-el :label="pageDescription" />
         </q-breadcrumbs>
@@ -76,8 +75,9 @@
             :subtitle="item.date"
             :color="item.color"
           >
-            <div>{{item.description}}</div>
+            <div class="ellipsis-2-lines">{{item.description}}</div>
             <q-linear-progress :value="item.progress" class="q-mt-md" color="secondary" />
+            <q-btn outline rounded :to="{ name: 'rails.item', params: { id: 1 }}" class="q-mt-md q-mb-lg text-weight-bold text-primary text-uppercase">Ver detalhes</q-btn>
           </q-timeline-entry>
         </q-timeline>
       </div>
@@ -90,16 +90,16 @@ export default {
   name: 'PageTalentsItem',
   data: () => {
     return {
-      pageTitle: 'Detalhe do perfil',
+      pageTitle: 'Talento selecionado',
       pageSection: 'Talentos',
       pageDescription: 'Detalhe do perfil',
       pageIcon: 'supervisor_account',
 
       userDetails: {
         id: 1,
-        name: 'Leonardo',
-        surname: 'DAlessandro',
-        category: 'Joven Trainee',
+        name: 'Ana',
+        surname: 'Luíza',
+        category: 'Jovem Aprendiz',
         about: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
         imgUrls: ['https://cdn.quasar.dev/img/avatar.png'],
         rails: {
@@ -108,26 +108,17 @@ export default {
           timeline: [
             {
               icon: null,
-              color: null,
-              date: 'FEBRUARY 22, 1986',
-              title: 'Event Title',
+              color: 'red',
+              date: 'Fevereiro 22, 2020',
+              title: 'Para ingressar no mercado de trabalho',
               description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
               progress: 0.4
             },
             {
-              icon: 'insights',
               color: null,
-              date: 'FEBRUARY 21, 1986',
-              title: 'Event Title',
-              description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
-              progress: 0.7
-            },
-            {
-              icon: 'edit',
-              color: 'orange',
-              date: 'FEBRUARY 21, 1986',
-              title: 'Event Title',
-              description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+              date: 'Janeiro 21, 2021',
+              title: 'Front-end Vue.js com foco em tests',
+              description: 'Trilha para a vaga auxiliar de programador front-end com  Vue.js e foco em tests automatizados em Jest.',
               progress: 0.2
             }
           ]

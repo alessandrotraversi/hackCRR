@@ -4,7 +4,6 @@
       <q-toolbar-title>
         <h1 class="text-h2">{{pageTitle}}</h1>
         <q-breadcrumbs active-color="primary" style="font-size: 0.8rem">
-          <q-breadcrumbs-el label="Dashboard" icon="blur_linear" />
           <q-breadcrumbs-el :label="pageSection" :icon="pageIcon" />
           <q-breadcrumbs-el :label="pageDescription" />
         </q-breadcrumbs>
