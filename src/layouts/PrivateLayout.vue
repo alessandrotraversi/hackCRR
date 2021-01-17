@@ -12,7 +12,7 @@
         />
 
         <q-toolbar-title>
-          Difere-ai
+          Difere Aí
         </q-toolbar-title>
       </q-toolbar>
     </q-header>

@@ -71,7 +71,7 @@ export default {
             empresa: {
               name: 'Code2Yoou'
             },
-            name: 'Front-end Vue.js com foco em tests',
+            name: 'Front-end Vue.js com foco em testes',
             status: 0,
             abstract: 'Contratação de desenvolvedor front-end para desenvolver testes automatizados em sistemas/aplicações criadas com Vue.js. O caminho proposto permitirá que você alcance um nível intermediário na criação de testes unitarios com foco na ferramenta JEST. O conhecimento mínimo de Javascript e / ou Typescript é um pré-requisito.',
             analytics: {

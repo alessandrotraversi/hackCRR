@@ -93,7 +93,7 @@
                 <div class="q-ml-lg">
                   <q-item-label lines="1">
                     <span class="text-weight-medium">{{ user.name }} {{ user.surname }}</span>
-                    <span class="text-grey-8"> - {{ user.category }}</span>
+                    <!--<span class="text-grey-8"> - {{ user.category }}</span>-->
                   </q-item-label>
                   <q-item-label caption lines="1">
                     <span class="text-weight-medium text-primary">{{user.rails.active}}</span> trilhas ativas / <span class="text-weight-medium text-green-13">{{user.rails.completed}}</span> trilhas concluidas

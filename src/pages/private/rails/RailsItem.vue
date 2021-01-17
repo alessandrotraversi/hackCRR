@@ -264,7 +264,7 @@ export default {
           {
             id: 6,
             item: true,
-            title: 'Ver todo curso “Vue.js intermediario”',
+            title: 'Ver todo curso “Vue.js Intermediário”',
             details: {
               description: 'Agora que você já conhece o básico, tem tudo para descobrir todos os recursos mais usados ​​por quem programa com Vue.js. Ao final do curso, você chegará a um tal entendimento e de conhecimento, que poderà lidar com qualquer projeto em poucos minutos',
               group: 2, // watching
@@ -279,7 +279,7 @@ export default {
           {
             id: 7,
             item: false,
-            title: 'Avançando com tests automatizados',
+            title: 'Avançando com testes automatizados',
             details: null
           },
           {
@@ -330,7 +330,7 @@ export default {
           {
             id: 11,
             item: false,
-            title: 'Experiencia',
+            title: 'Experiência',
             details: null
           },
           {
@@ -374,7 +374,7 @@ export default {
           {
             id: 15,
             item: true,
-            title: 'Responder test rapido',
+            title: 'Responder teste rapido',
             details: {
               description: 'Nesta última etapa, oferecemos um pequeno teste teórico para verificar o que você transmitiu. E importante que você tenha concluído com êxito todos os outros pontos antes de prosseguir. Você está pronto?',
               group: 6, // Test
