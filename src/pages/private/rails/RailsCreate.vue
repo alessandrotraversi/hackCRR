@@ -21,13 +21,11 @@
           >
             <q-step
               :name="1"
-              title="Coloca um nome para a sua trilha"
+              title="Dê um nome para a sua trilha"
               icon="spellcheck"
               :done="step > 1"
             >
-              For each ad campaign that you create, you can control how much you're willing to
-              spend on clicks and conversions, which networks and geographical locations you want
-              your ads to show on, and more.
+              Abaixo preencha com o nome da trilha de aprendizagem relacionada a vaga que a empresa vai oferecer.
 
               <div class="q-mt-md">
                 <q-input
@@ -46,11 +44,11 @@
 
             <q-step
               :name="2"
-              title="Adiciona uma descriçao"
+              title="Adiciona uma descrição"
               icon="subject"
               :done="step > 2"
             >
-              An ad group contains one or more ads which target a shared set of keywords.
+              Na descrição o ideal é que você conte quais as habilidades necessárias para o preenchimento das vagas e os conhecimentos esperados.
 
               <div class="q-mt-md">
                 <q-input
@@ -72,13 +70,62 @@
 
             <q-step
               :name="3"
-              title="Coloca detalhes mais relevantes"
-              icon="spellcheck"
+              title="Ativa os filtros"
+              icon="tune"
               :done="step > 3"
             >
-              For each ad campaign that you create, you can control how much you're willing to
-              spend on clicks and conversions, which networks and geographical locations you want
-              your ads to show on, and more.
+              Defina as categorias e mais alguns detalhes da vaga.
+
+              <div class="flex row justify-between q-col-gutter-sm q-mt-md q-mb-md">
+                <q-select
+                  class="col-12 col-md-4"
+                  v-model="newItem.rail_category_id"
+                  :options="categoryRails"
+                  label="Tipo de trilha"
+                  option-value="id"
+                  option-label="name"
+                  emit-value
+                  map-options
+                />
+
+                <q-select
+                  class="col-12 col-md-4"
+                  v-model="newItem.user_category_id"
+                  :options="categoryTalents"
+                  label="Categoria de talentos"
+                  option-value="id"
+                  option-label="name"
+                  emit-value
+                  map-options
+                />
+
+                <q-select
+                  class="col-12 col-md-4"
+                  v-model="newItem.status"
+                  :options="statusRails"
+                  label="Selecionar estado"
+                  option-value="id"
+                  option-label="name"
+                  emit-value
+                  map-options
+                />
+              </div>
+
+              <q-stepper-navigation>
+                <q-btn @click="step = 4" color="primary" label="Continue"
+                  v-if="newItem.rail_category_id && newItem.user_category_id"
+                />
+                <q-btn flat @click="step = 2" color="primary" label="Voltar" class="q-ml-sm" />
+              </q-stepper-navigation>
+            </q-step>
+
+            <q-step
+              :name="4"
+              title="Adicione detalhes "
+              icon="spellcheck"
+              :done="step > 4"
+            >
+              Aqui você vai especificar a caga horária e os benefícios.
 
               <div class="q-mt-md">
                 <q-input
@@ -100,58 +147,7 @@
               </div>
 
               <q-stepper-navigation>
-                <q-btn @click="step = 4" color="primary" label="Continue" v-if="newItem.abstract" />
-                <q-btn flat @click="step = 2" color="primary" label="Voltar" class="q-ml-sm" />
-              </q-stepper-navigation>
-            </q-step>
-
-            <q-step
-              :name="4"
-              title="Ativa os filtros"
-              icon="tune"
-              :done="step > 4"
-            >
-              This step won't show up because it is disabled.
-
-              <div class="flex row justify-between q-col-gutter-sm q-mt-md q-mb-md">
-                <q-select
-                  class="col-12 col-md-4"
-                  v-model="newItem.rail_category_id"
-                  :options="categoryRails"
-                  label="Selecionar tipo de trilha"
-                  option-value="id"
-                  option-label="name"
-                  emit-value
-                  map-options
-                />
-
-                <q-select
-                  class="col-12 col-md-4"
-                  v-model="newItem.user_category_id"
-                  :options="categoryTalents"
-                  label="Selecionar a categoria de talentos"
-                  option-value="id"
-                  option-label="name"
-                  emit-value
-                  map-options
-                />
-
-                <q-select
-                  class="col-12 col-md-4"
-                  v-model="newItem.status"
-                  :options="statusRails"
-                  label="Selecionar estado"
-                  option-value="id"
-                  option-label="name"
-                  emit-value
-                  map-options
-                />
-              </div>
-
-              <q-stepper-navigation>
-                <q-btn @click="step = 5" color="primary" label="Continue"
-                  v-if="newItem.rail_category_id && newItem.user_category_id"
-                />
+                <q-btn @click="step = 5" color="primary" label="Continue" v-if="newItem.abstract" />
                 <q-btn flat @click="step = 3" color="primary" label="Voltar" class="q-ml-sm" />
               </q-stepper-navigation>
             </q-step>
@@ -162,9 +158,7 @@
               icon="list"
               :done="step > 5"
             >
-              Try out different ad text to see what brings in the most customers, and learn how to
-              enhance your ads using features like ad extensions. If you run into any problems with
-              your ads, find out how to tell if they're running and how to resolve approval issues.
+              Ao clicar, a nossa IA irá compor a trilha de acordo com os dados que você inseriu.
 
               <q-linear-progress dark query color="cyan" class="q-mt-sm" v-if="showTimer" />
 
@@ -176,12 +170,10 @@
 
             <q-step
               :name="6"
-              title="Define cada etapa"
+              title="Só um instante"
               icon="list"
             >
-              Try out different ad text to see what brings in the most customers, and learn how to
-              enhance your ads using features like ad extensions. If you run into any problems with
-              your ads, find out how to tell if they're running and how to resolve approval issues.
+              Veja se a Trilha está de acordo com o esperado. Você pode voltar e refazer o processo e também editar.
 
               <q-stepper-navigation>
                 <q-btn color="primary" label="Salvar trilha" type="submit" />
@@ -263,7 +255,10 @@
         </div>
         <div class="q-mb-lg">Estado atual da trilha:
           <span class="text-bold" v-for="sr in statusRails" :key="sr.id">
-            <span v-if="newItem.status === sr.id"> {{sr.name}}</span>
+            <span v-if="newItem.status === sr.id">
+              <span v-if="newItem.status === 0" class="text-green-6"> {{sr.name}}</span>
+              <span v-if="newItem.status === 2" class="text-red-2"> {{sr.name}}</span>
+            </span>
           </span>
         </div>
 

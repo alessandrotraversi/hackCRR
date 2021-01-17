@@ -146,7 +146,10 @@
         </div>
         <div class="q-mb-lg">Estado atual da trilha:
           <span class="text-bold" v-for="sr in statusRails" :key="sr.id">
-            <span v-if="rail.status === sr.id"> {{sr.name}}</span>
+            <span v-if="rail.status === sr.id">
+              <span v-if="rail.status === 0" class="text-green-6"> {{sr.name}}</span>
+              <span v-if="rail.status === 2" class="text-red-2"> {{sr.name}}</span>
+            </span>
           </span>
         </div>
 
@@ -195,7 +198,7 @@ export default {
         abstract: 'Contratação de desenvolvedor front-end para desenvolver testes automatizados em sistemas/aplicações criadas com Vue.js. O caminho proposto permitirá que você alcance um nível intermediário na criação de testes unitarios com foco na ferramenta JEST. O conhecimento mínimo de Javascript e / ou Typescript é um pré-requisito.',
         rail_category_id: 1,
         user_category_id: 1,
-        status: 2,
+        status: 0,
         details: {
           workload: 'Segunda à Sexta - Manhã ou Tarde (meio período) Home Office',
           benefit: 'Curso técnico de aprendizagem, Assistência médica, Auxílio farmácia, Cesta básica, Seguro de vida, Remuneração: R$ 1.000,00 à R$ 1.200,00'
