@@ -1,6 +1,6 @@
 const routes = [
   {
-    path: '/',
+    path: '/auth',
     component: () => import('layouts/PublicLayout.vue'),
     children: [
       { path: 'login', name: 'login', component: () => import('pages/public/Login.vue') },

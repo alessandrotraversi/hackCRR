@@ -4,7 +4,7 @@
       <img src="https://firebasestorage.googleapis.com/v0/b/hackccr-a3185.appspot.com/o/logo-difereai%2Flogo-diferese-branco.png?alt=media&token=09513822-7955-425a-8afd-349b1dc1910f" alt="logo DifereAI" class="col-8 col-md-4 q-mb-lg" />
       <q-card class="my-card text-grey-8 col-12">
         <q-card-section class="q-p-lg">
-          <div class="text-h6">Logar no Difere AI</div>
+          <div class="text-h6 text-uppercase">Login</div>
         </q-card-section>
 
         <q-card-section class="q-p-lg">
@@ -17,7 +17,7 @@
           <q-input
             type="password"
             v-model="password"
-            label="Password"
+            label="Senha"
             lazy-rules
             :rules="[ val => val && val.length > 0 || 'Please type something']"
           />
@@ -25,6 +25,7 @@
 
         <q-card-actions class="q-pa-lg">
           <q-btn color="secondary" @click="login">Entrar</q-btn>
+          <q-btn flat color="secondary" :to="{name: 'signin'}">Cadastrar</q-btn>
         </q-card-actions>
       </q-card>
     </div>
@@ -32,6 +33,7 @@
 </template>
 
 <script>
+import { firebase } from 'src/boot/firebase'
 export default {
   name: 'PageLogin',
   data: () => {
@@ -41,8 +43,18 @@ export default {
     }
   },
   methods: {
-    login () {
-      this.$router.push({ name: 'rails.list' })
+    async login () {
+      try {
+        const response = await firebase.auth().signInWithEmailAndPassword(this.username, this.password)
+
+        window.localStorage.setItem('isAuth', 'true')
+
+        this.$router.push({ name: 'rails.list' })
+
+        return response
+      } catch (error) {
+        console.table(error)
+      }
     }
   }
 }
