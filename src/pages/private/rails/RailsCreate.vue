@@ -72,9 +72,44 @@
 
             <q-step
               :name="3"
+              title="Coloca detalhes mais relevantes"
+              icon="spellcheck"
+              :done="step > 3"
+            >
+              For each ad campaign that you create, you can control how much you're willing to
+              spend on clicks and conversions, which networks and geographical locations you want
+              your ads to show on, and more.
+
+              <div class="q-mt-md">
+                <q-input
+                  filled
+                  v-model="newItem.details.workload"
+                  label="Carga Horária"
+                  lazy-rules
+                  :rules="[ val => val && val.length > 0 || 'Please type something']"
+                />
+              </div>
+              <div class="q-mt-md">
+                <q-input
+                  filled
+                  v-model="newItem.details.benefit"
+                  label="Benefícios"
+                  lazy-rules
+                  :rules="[ val => val && val.length > 0 || 'Please type something']"
+                />
+              </div>
+
+              <q-stepper-navigation>
+                <q-btn @click="step = 4" color="primary" label="Continue" v-if="newItem.abstract" />
+                <q-btn flat @click="step = 2" color="primary" label="Voltar" class="q-ml-sm" />
+              </q-stepper-navigation>
+            </q-step>
+
+            <q-step
+              :name="4"
               title="Ativa os filtros"
               icon="tune"
-              :done="step > 3"
+              :done="step > 4"
             >
               This step won't show up because it is disabled.
 
@@ -114,18 +149,18 @@
               </div>
 
               <q-stepper-navigation>
-                <q-btn @click="step = 4" color="primary" label="Continue"
+                <q-btn @click="step = 5" color="primary" label="Continue"
                   v-if="newItem.rail_category_id && newItem.user_category_id"
                 />
-                <q-btn flat @click="step = 2" color="primary" label="Voltar" class="q-ml-sm" />
+                <q-btn flat @click="step = 3" color="primary" label="Voltar" class="q-ml-sm" />
               </q-stepper-navigation>
             </q-step>
 
             <q-step
-              :name="4"
+              :name="5"
               title="Acionar IA"
               icon="list"
-              :done="step > 4"
+              :done="step > 5"
             >
               Try out different ad text to see what brings in the most customers, and learn how to
               enhance your ads using features like ad extensions. If you run into any problems with
@@ -135,12 +170,12 @@
 
               <q-stepper-navigation>
                 <q-btn color="primary" label="Rodar IA" @click="runIA()" />
-                <q-btn flat @click="step = 3" color="primary" label="Voltar" class="q-ml-sm" />
+                <q-btn flat @click="step = 4" color="primary" label="Voltar" class="q-ml-sm" />
               </q-stepper-navigation>
             </q-step>
 
             <q-step
-              :name="5"
+              :name="6"
               title="Define cada etapa"
               icon="list"
             >
@@ -150,7 +185,7 @@
 
               <q-stepper-navigation>
                 <q-btn color="primary" label="Salvar trilha" type="submit" />
-                <q-btn flat @click="step = 4" color="primary" label="Voltar" class="q-ml-sm" />
+                <q-btn flat @click="step = 5" color="primary" label="Voltar" class="q-ml-sm" />
               </q-stepper-navigation>
             </q-step>
           </q-stepper>
@@ -165,6 +200,55 @@
         <div class="text-h5 q-mb-lg">Nome: <span class="text-bold">{{newItem.name}}</span></div>
         <p class="text-overline">{{newItem.abstract}}</p>
 
+        <q-separator />
+        <div class="q-mt-sm q-mb-sm text-h6" style="font-size: 1.0rem">
+          <span class="text-light text-weight-light">Carga Horária: </span>
+          <br />
+          {{newItem.details.workload}}
+          <q-popup-edit v-model="newItem.details.workload" :validate="val => val.length > 5">
+            <template v-slot="{ initialValue, value, emitValue, validate, set, cancel }">
+              <q-input
+                autofocus
+                dense
+                :value="newItem.details.workload"
+                hint="Carga Horária: "
+                :rules="[
+                  val => validate(value) || 'More than 5 chars required'
+                ]"
+                @input="emitValue"
+              >
+                <template v-slot:after>
+                  <q-btn flat dense color="negative" icon="cancel" @click.stop="cancel" />
+                  <q-btn flat dense color="positive" icon="check_circle" @click.stop="set" :disable="validate(value) === false || initialValue === value" />
+                </template>
+              </q-input>
+            </template>
+          </q-popup-edit>
+        </div>
+        <div class="q-mt-sm q-mb-sm text-h6" style="font-size: 1.0rem">
+          <span class="text-light text-weight-light">Benefícios: </span>
+          <br />
+          {{newItem.details.benefit}}
+          <q-popup-edit v-model="newItem.details.benefit" :validate="val => val.length > 5">
+            <template v-slot="{ initialValue, value, emitValue, validate, set, cancel }">
+              <q-input
+                autofocus
+                dense
+                :value="newItem.details.benefit"
+                hint="Benefícios: "
+                :rules="[
+                  val => validate(value) || 'More than 5 chars required'
+                ]"
+                @input="emitValue"
+              >
+                <template v-slot:after>
+                  <q-btn flat dense color="negative" icon="cancel" @click.stop="cancel" />
+                  <q-btn flat dense color="positive" icon="check_circle" @click.stop="set" :disable="validate(value) === false || initialValue === value" />
+                </template>
+              </q-input>
+            </template>
+          </q-popup-edit>
+        </div>
         <q-separator />
 
         <div class="q-mt-lg">Categoria de trilha:
@@ -241,6 +325,10 @@ export default {
         rail_category_id: null,
         user_category_id: null,
         status: 2,
+        details: {
+          workload: null,
+          benefit: null
+        },
         activities: [
           {
             id: 1,
@@ -473,6 +561,11 @@ export default {
       this.newItem.rail_category_id = null
       this.newItem.user_category_id = null
       this.newItem.status = 2
+      this.newItem.details = {
+        workload: null,
+        benefit: null
+      }
+      this.newItem.activities = []
     },
     saveNewItem () {
       this.resetNewObj()
@@ -485,7 +578,7 @@ export default {
       this.simulateIA()
     },
     simulateIA () {
-      this.step = 5
+      this.step = 6
       this.showTimeline = true
       this.showTimer = false
     },

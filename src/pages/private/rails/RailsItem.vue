@@ -21,7 +21,7 @@
                 autofocus
                 dense
                 :value="rail.name"
-                hint="Your nickname"
+                hint="Nome"
                 :rules="[
                   val => validate(value) || 'More than 5 chars required'
                 ]"
@@ -44,7 +44,7 @@
                 autofocus
                 dense
                 :value="rail.abstract"
-                hint="Your nickname"
+                hint="Descriçao"
                 :rules="[
                   val => validate(value) || 'More than 5 chars required'
                 ]"
@@ -58,7 +58,55 @@
             </template>
           </q-popup-edit>
         </p>
-
+        <q-separator />
+        <div class="q-mt-sm q-mb-sm text-h6" style="font-size: 1.0rem">
+          <span class="text-light text-weight-light">Carga Horária: </span>
+          <br />
+          {{rail.details.workload}}
+          <q-popup-edit v-model="rail.details.workload" :validate="val => val.length > 5">
+            <template v-slot="{ initialValue, value, emitValue, validate, set, cancel }">
+              <q-input
+                autofocus
+                dense
+                :value="rail.details.workload"
+                hint="Carga Horária: "
+                :rules="[
+                  val => validate(value) || 'More than 5 chars required'
+                ]"
+                @input="emitValue"
+              >
+                <template v-slot:after>
+                  <q-btn flat dense color="negative" icon="cancel" @click.stop="cancel" />
+                  <q-btn flat dense color="positive" icon="check_circle" @click.stop="set" :disable="validate(value) === false || initialValue === value" />
+                </template>
+              </q-input>
+            </template>
+          </q-popup-edit>
+        </div>
+        <div class="q-mt-sm q-mb-sm text-h6" style="font-size: 1.0rem">
+          <span class="text-light text-weight-light">Benefícios: </span>
+          <br />
+          {{rail.details.benefit}}
+          <q-popup-edit v-model="rail.details.benefit" :validate="val => val.length > 5">
+            <template v-slot="{ initialValue, value, emitValue, validate, set, cancel }">
+              <q-input
+                autofocus
+                dense
+                :value="rail.details.benefit"
+                hint="Benefícios: "
+                :rules="[
+                  val => validate(value) || 'More than 5 chars required'
+                ]"
+                @input="emitValue"
+              >
+                <template v-slot:after>
+                  <q-btn flat dense color="negative" icon="cancel" @click.stop="cancel" />
+                  <q-btn flat dense color="positive" icon="check_circle" @click.stop="set" :disable="validate(value) === false || initialValue === value" />
+                </template>
+              </q-input>
+            </template>
+          </q-popup-edit>
+        </div>
         <q-separator />
 
         <div class="q-mt-lg">Categoria de trilha:
@@ -148,6 +196,10 @@ export default {
         rail_category_id: 1,
         user_category_id: 1,
         status: 2,
+        details: {
+          workload: 'Segunda à Sexta - Manhã ou Tarde (meio período) Home Office',
+          benefit: 'Curso técnico de aprendizagem, Assistência médica, Auxílio farmácia, Cesta básica, Seguro de vida, Remuneração: R$ 1.000,00 à R$ 1.200,00'
+        },
         activities: [
           {
             id: 1,

@@ -77,7 +77,7 @@ export default {
         surname: '',
         category: 'empresa',
         about: 'A nossa paixão na Code 4you é facilitar a rotina das pessoas, tornando seus sites mais  convenientes, utilizando inteligência e tecnologia. Venha fazer parte da startup que mais cresce na região.  ',
-        imgUrls: ['https://cdn.quasar.dev/img/avatar.png'],
+        imgUrls: ['https://firebasestorage.googleapis.com/v0/b/hackccr-a3185.appspot.com/o/empresa%2Flogo-300x200.png?alt=media&token=615e3303-6c47-43fe-a0dd-7b7c0fa52490'],
         social: [
           { name: 'Facebook', url: 'www.facebook.com' },
           { name: 'Linkedin', url: 'www.linkedin.com' },

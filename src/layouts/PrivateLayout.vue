@@ -39,8 +39,7 @@
           </div>
         </q-card-section>
 
-        <!--<img :src="empresa.imgUrls[0]" :alt="empresa.name">-->
-        <img src="~assets/quasar-logo-full.svg" :alt="empresa.name" />
+        <img :src="empresa.imgUrls[0]" :alt="empresa.name">
       </q-card>
       <q-list>
         <EssentialLink
@@ -73,7 +72,7 @@ export default {
         name: 'Code4You',
         rating: 4.5,
         votes: 50,
-        imgUrls: ['https://drive.google.com/file/d/1Db9gfrpKz0EUXe2fhqVsjAe76N3HgKBC/view?usp=sharing']
+        imgUrls: ['https://firebasestorage.googleapis.com/v0/b/hackccr-a3185.appspot.com/o/empresa%2Flogo-300x200.png?alt=media&token=615e3303-6c47-43fe-a0dd-7b7c0fa52490']
       }
     }
   }

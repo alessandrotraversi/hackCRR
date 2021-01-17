@@ -129,7 +129,7 @@ export default {
           surname: 'Luíza',
           category: 'Jovem Aprendiz',
           about: '',
-          imgUrls: ['https://cdn.quasar.dev/img/avatar.png'],
+          imgUrls: ['https://firebasestorage.googleapis.com/v0/b/hackccr-a3185.appspot.com/o/talentos%2Fperfil-1-500x500.png?alt=media&token=89540aa9-315d-4c53-91fb-c45f60fcfcb1'],
           rails: {
             active: 2,
             completed: 5
@@ -140,7 +140,7 @@ export default {
           name: 'Leonardo',
           surname: 'DAlessandro',
           category: 'Joven Trainee',
-          imgUrls: ['https://cdn.quasar.dev/img/avatar.png'],
+          imgUrls: ['https://firebasestorage.googleapis.com/v0/b/hackccr-a3185.appspot.com/o/talentos%2Fperfil-2-500x500.png?alt=media&token=f1e89992-3271-4866-9a6a-91d008666dfe'],
           rails: {
             active: 4,
             completed: 1
@@ -151,7 +151,7 @@ export default {
           name: 'Leonardo',
           surname: 'DAlessandro 3',
           category: 'Jovem Líder',
-          imgUrls: ['https://cdn.quasar.dev/img/avatar.png'],
+          imgUrls: ['https://firebasestorage.googleapis.com/v0/b/hackccr-a3185.appspot.com/o/talentos%2Fperfil-3-500x500.png?alt=media&token=a06b6ddc-bebd-4d87-87fb-344c482deacf'],
           rails: {
             active: 2,
             completed: 2
