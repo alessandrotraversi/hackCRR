@@ -150,7 +150,7 @@
 
               <q-stepper-navigation>
                 <q-btn color="primary" label="Salvar trilha" type="submit" />
-                <q-btn flat @click="step = 3" color="primary" label="Voltar" class="q-ml-sm" />
+                <q-btn flat @click="step = 4" color="primary" label="Voltar" class="q-ml-sm" />
               </q-stepper-navigation>
             </q-step>
           </q-stepper>
