@@ -1,4 +1,4 @@
-# Quasar App (quasar)
+# Difere Aí
 
 Difere Aí é uma plataforma que integra jovens pretos e pardos, de baixa renda, que estão entre 15 a 19 anos a empresas do setor de tecnologia comprometidas com a diversidade, redução das desigualdades e foco em inclusão.
 
