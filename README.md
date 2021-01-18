@@ -7,6 +7,12 @@ Difere Aí é uma plataforma que integra jovens pretos e pardos, de baixa renda,
 
 - O desenvolvimento contínuo se apoia em machine learning para que a capacitação faça parte da jornada dos jovens considerando seus aprendizados prévios e temas de maior interesse. Venha conosco promover um futuro melhor para jovens pretos e pardos de baixa renda no Brasil.
 
+### WebApp trial
+See [SPA](https://hackccr-a3185.web.app/#/).
+
+### MobileApp trial
+See [APK](https://drive.google.com/file/d/1f0k2EmOPKknV-gXGLqo0R0e1yD-tRWm2/view).
+
 ## Install the dependencies
 ```bash
 npm install
