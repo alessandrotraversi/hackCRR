@@ -1,6 +1,11 @@
 # Quasar App (quasar)
 
-A Quasar Framework app
+Difere Aí é uma plataforma que integra jovens pretos e pardos, de baixa renda, que estão entre 15 a 19 anos a empresas do setor de tecnologia comprometidas com a diversidade, redução das desigualdades e foco em inclusão.
+
+- As empresas de tecnologia que aderirem ao projeto irão seguir as diretrizes da Lei de Aprendizagem, que é oferecer curso técnico em uma instituição credenciada, jornada de trabalho reduzida e garantir a permanência do jovem no ensino básico.
+ - Usando modelos preditivos e inteligência artificial, nossa plataforma tem a condição de oferecer trilhas de aprendizagem para jovens com o intuito de prepará-los tecnicamente para os desafios da vida profissional. 
+
+- O desenvolvimento contínuo se apoia em machine learning para que a capacitação faça parte da jornada dos jovens considerando seus aprendizados prévios e temas de maior interesse. Venha conosco promover um futuro melhor para jovens pretos e pardos de baixa renda no Brasil.
 
 ## Install the dependencies
 ```bash
