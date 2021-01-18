@@ -49,6 +49,12 @@
       </div>
       <div class="clear"></div>
     </div>
+    <div class="row flex justify-center" style="margin: 100px 0">
+      <div class="col-12 col-md-6 text-center">
+        <h2 class="page__title text-h2 text-bold">Baixo o App agora!</h2>
+        <img src="https://firebasestorage.googleapis.com/v0/b/hackccr-a3185.appspot.com/o/home%2Fqr.jpg?alt=media&token=523a4a68-9c1c-4b06-a44f-15dcbc37e636" alt="qr-code dowload app" style="max-width: 100px" />
+      </div>
+    </div>
   </q-page>
 </template>
 
@@ -137,12 +143,18 @@ export default {
       }
 
       .right{
-        width: 500px;
+        $w: 500px; $r:540/525;
+        max-width: 500px;
+        max-height: $w/$r;
+
+        margin-top: -50px;
       }
     }
     &.third{
       .left{
-        width: 400px;
+        $w: 400px; $r:540/525;
+        max-width: 500px;
+        max-height: $w/$r;
       }
     }
   }
