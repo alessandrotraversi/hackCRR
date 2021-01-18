@@ -114,6 +114,7 @@
 </template>
 
 <script>
+import { db } from 'src/boot/firebase'
 export default {
   name: 'PageTalentsList',
   data: () => {
@@ -122,42 +123,24 @@ export default {
       pageSection: 'Talentos',
       pageDescription: 'Lista',
       pageIcon: 'supervisor_account',
-      userList: [
-        {
-          id: 1,
-          name: 'Ana',
-          surname: 'Luíza',
-          category: 'Jovem Aprendiz',
-          about: '',
-          imgUrls: ['https://firebasestorage.googleapis.com/v0/b/hackccr-a3185.appspot.com/o/talentos%2Fperfil-1-500x500.png?alt=media&token=89540aa9-315d-4c53-91fb-c45f60fcfcb1'],
-          rails: {
-            active: 2,
-            completed: 5
-          }
-        },
-        {
-          id: 2,
-          name: 'Leonardo',
-          surname: 'DAlessandro',
-          category: 'Joven Trainee',
-          imgUrls: ['https://firebasestorage.googleapis.com/v0/b/hackccr-a3185.appspot.com/o/talentos%2Fperfil-2-500x500.png?alt=media&token=f1e89992-3271-4866-9a6a-91d008666dfe'],
-          rails: {
-            active: 4,
-            completed: 1
-          }
-        },
-        {
-          id: 3,
-          name: 'Leonardo',
-          surname: 'DAlessandro 3',
-          category: 'Jovem Líder',
-          imgUrls: ['https://firebasestorage.googleapis.com/v0/b/hackccr-a3185.appspot.com/o/talentos%2Fperfil-3-500x500.png?alt=media&token=a06b6ddc-bebd-4d87-87fb-344c482deacf'],
-          rails: {
-            active: 2,
-            completed: 2
-          }
-        }
-      ]
+      userList: []
+    }
+  },
+  async mounted () {
+    this.getUsers()
+  },
+  methods: {
+    async getUsers () {
+      try {
+        const endpoint = 'userLists'
+        const response = await db.ref(endpoint)
+
+        response.on('value', (snapshot) => {
+          this.myRails = snapshot.val()
+        })
+      } catch (error) {
+        console.table(error)
+      }
     }
   }
 }

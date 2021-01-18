@@ -86,6 +86,7 @@
 </template>
 
 <script>
+import { db } from 'src/boot/firebase'
 export default {
   name: 'PageTalentsItem',
   data: () => {
@@ -95,39 +96,23 @@ export default {
       pageDescription: 'Detalhe do perfil',
       pageIcon: 'supervisor_account',
 
-      userDetails: {
-        id: 1,
-        name: 'Ana',
-        surname: 'Luíza',
-        category: 'Jovem Aprendiz',
-        about: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
-        imgUrls: ['https://firebasestorage.googleapis.com/v0/b/hackccr-a3185.appspot.com/o/talentos%2Fperfil-3-500x500.png?alt=media&token=a06b6ddc-bebd-4d87-87fb-344c482deacf'],
-        rails: {
-          active: 2,
-          completed: 5,
-          timeline: [
-            {
-              icon: null,
-              color: 'red',
-              date: 'Fevereiro 22, 2020',
-              title: 'Para ingressar no mercado de trabalho',
-              description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
-              progress: 0.4
-            },
-            {
-              color: null,
-              date: 'Janeiro 21, 2021',
-              title: 'Front-end Vue.js com foco em tests',
-              description: 'Trilha para a vaga auxiliar de programador front-end com  Vue.js e foco em tests automatizados em Jest.',
-              progress: 0.2
-            }
-          ]
-        },
-        social: [
-          { name: 'Facebook', url: 'www.facebook.com' },
-          { name: 'Linkedin', url: 'www.linkedin.com' },
-          { name: 'Instagram', url: 'www.instagram.com' }
-        ]
+      userDetails: {}
+    }
+  },
+  async mounted () {
+    this.getTalent()
+  },
+  methods: {
+    async getTalent () {
+      try {
+        const endpoint = 'userDetails'
+        const response = await db.ref(endpoint)
+
+        response.on('value', (snapshot) => {
+          this.userDetails = snapshot.val()
+        })
+      } catch (error) {
+        console.table(error)
       }
     }
   }

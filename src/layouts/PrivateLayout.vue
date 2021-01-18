@@ -58,6 +58,7 @@
 
 <script>
 import componentsModule from 'components/components.map.js'
+import { db } from 'src/boot/firebase'
 
 export default {
   name: 'PrivateLayout',
@@ -73,6 +74,24 @@ export default {
         rating: 4.5,
         votes: 50,
         imgUrls: ['https://firebasestorage.googleapis.com/v0/b/hackccr-a3185.appspot.com/o/empresa%2Flogo-300x200.png?alt=media&token=615e3303-6c47-43fe-a0dd-7b7c0fa52490']
+      },
+      userDetails: {}
+    }
+  },
+  async mounted () {
+    this.getMyCompany()
+  },
+  methods: {
+    async getMyCompany () {
+      try {
+        const endpoint = 'companyLoged'
+        const response = await db.ref(endpoint)
+
+        response.on('value', (snapshot) => {
+          this.userDetails = snapshot.val()
+        })
+      } catch (error) {
+        console.table(error)
       }
     }
   }

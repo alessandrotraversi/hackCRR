@@ -303,6 +303,7 @@
 </template>
 
 <script>
+import { db } from 'src/boot/firebase'
 export default {
   name: 'PageRailsCreate',
   data: () => {
@@ -324,194 +325,7 @@ export default {
           workload: null,
           benefit: null
         },
-        activities: [
-          {
-            id: 1,
-            item: false,
-            title: 'Primeiros passos',
-            details: null
-          },
-          {
-            id: 2,
-            item: true,
-            title: 'Conhecer a documentação do Vue.js',
-            details: {
-              description: '... a fim de conhecer o potencial da estrutura utilizada por nossa empresa.',
-              group: 1, // reading
-              links: [
-                {
-                  text: 'Ir para documentação oficial',
-                  url: '#'
-                }
-              ]
-            }
-          },
-          {
-            id: 3,
-            item: true,
-            title: 'Conhecer a documentação do Jest',
-            details: {
-              description: 'Para que você não tenha limites na criação de seus testes.',
-              group: 1, // reading
-              links: [
-                {
-                  text: 'Ir para documentação oficial',
-                  url: '#'
-                }
-              ]
-            }
-          },
-          {
-            id: 4,
-            item: false,
-            title: 'Cursos basicos',
-            details: null
-          },
-          {
-            id: 5,
-            item: true,
-            title: 'Ver todo curso: “Vue.js basic”',
-            details: {
-              description: 'Antes de mergulhar no mundo dos testes, é essencial conhecer a ferramenta principal que você está usando. Com este curso, você desenvolverá os fundamentos para entender a anatomia de qualquer projeto em Vue.js.',
-              group: 2, // watching
-              links: [
-                {
-                  text: 'Acessar a pagina do curso',
-                  url: '#'
-                }
-              ]
-            }
-          },
-          {
-            id: 6,
-            item: true,
-            title: 'Ver todo curso “Vue.js Intermediário”',
-            details: {
-              description: 'Agora que você já conhece o básico, tem tudo para descobrir todos os recursos mais usados ​​por quem programa com Vue.js. Ao final do curso, você chegará a um tal entendimento e de conhecimento, que poderà lidar com qualquer projeto em poucos minutos',
-              group: 2, // watching
-              links: [
-                {
-                  text: 'Acessar a pagina do curso',
-                  url: '#'
-                }
-              ]
-            }
-          },
-          {
-            id: 7,
-            item: false,
-            title: 'Avançando com testes automatizados',
-            details: null
-          },
-          {
-            id: 8,
-            item: true,
-            title: 'Ler artigo: “Como e o que testar”',
-            details: {
-              description: 'Lembre-se, quando você estiver procurando por um tema específico e precisar de mais informações ou tutoriais, ou se simplesmente quiser se manter atualizado, a plataforma Medium é um recurso fundamental. Em particular, neste caso, recomendamos que você leia esses artigos interessantes.',
-              group: 1, // reading
-              links: [
-                {
-                  text: 'Ler o artigo',
-                  url: '#'
-                }
-              ]
-            }
-          },
-          {
-            id: 9,
-            item: true,
-            title: 'Entender a estrutura de um projeto baseado em testes automatizados',
-            details: {
-              description: 'Colaborar sempre traz vantagens e, no contexto da programação, uma delas é a possibilidade de evoluir uma ideia ou um produto. Github, Bitbucket e Gitlab são plataformas fundamentais para aprimorar suas habilidades técnicas. Use-os como fonte de inspiração!',
-              group: 3, // reverse engineering
-              links: [
-                {
-                  text: 'Ver repositorio',
-                  url: '#'
-                }
-              ]
-            }
-          },
-          {
-            id: 10,
-            item: true,
-            title: 'Ver a serie de video “Vue3 with Jest” no canal da Rockeseat',
-            details: {
-              description: 'Às vezes, alguns canais sociais podem ser uma alternativa útil, tanto para ter uma visão geral quanto para encontrar mais detalhes. Entre eles, sugerimos:',
-              group: 2, // watching
-              links: [
-                {
-                  text: 'Acessar serie do canal',
-                  url: '#'
-                }
-              ]
-            }
-          },
-          {
-            id: 11,
-            item: false,
-            title: 'Experiência',
-            details: null
-          },
-          {
-            id: 12,
-            item: true,
-            title: '1 jobs da plataforma que envolve javascript/typescript',
-            details: {
-              description: 'Chegando ao final deste caminho, pedimos que inicie ou que já tenha criado um pequeno JOBS, que inclui o uso de Javascript (ES5 ou ES6) ou Typescript.',
-              group: 4 // Jobs
-            }
-          },
-          {
-            id: 13,
-            item: false,
-            title: 'Entrega',
-            details: null
-          },
-          {
-            id: 14,
-            item: true,
-            title: 'Desenvolver projeto para avaliação',
-            details: {
-              description: 'Colocana pratica o que você aprendeu até agora com este breve exercício: crie testes automátizados para uma calculadora feita em javascript através do vue.js.',
-              group: 5, // Work
-              links: [
-                {
-                  text: 'Baixar calculadora',
-                  url: '#'
-                },
-                {
-                  text: 'Solução exercício',
-                  url: '#'
-                },
-                {
-                  text: 'Upload projeto',
-                  url: '#'
-                }
-              ]
-            }
-          },
-          {
-            id: 15,
-            item: true,
-            title: 'Responder teste rapido',
-            details: {
-              description: 'Nesta última etapa, oferecemos um pequeno teste teórico para verificar o que você transmitiu. E importante que você tenha concluído com êxito todos os outros pontos antes de prosseguir. Você está pronto?',
-              group: 6, // Test
-              links: [
-                {
-                  text: 'Iniciar test',
-                  url: '#'
-                },
-                {
-                  text: 'Acompanhar resultado',
-                  url: '#'
-                }
-              ]
-            }
-          }
-        ]
+        activities: []
       },
       categoryRails: [
         {
@@ -550,6 +364,18 @@ export default {
     }
   },
   methods: {
+    async getRailActivities () {
+      try {
+        const endpoint = 'rail/activities'
+        const response = await db.ref(endpoint)
+
+        response.on('value', (snapshot) => {
+          this.newItem.activities = snapshot.val()
+        })
+      } catch (error) {
+        console.table(error)
+      }
+    },
     resetNewObj () {
       this.newItem.name = null
       this.newItem.abstract = null
@@ -574,7 +400,7 @@ export default {
     },
     simulateIA () {
       this.step = 6
-      this.showTimeline = true
+      this.getRailActivities()
       this.showTimer = false
     },
     delay (ms) {

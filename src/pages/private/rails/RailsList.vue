@@ -22,7 +22,7 @@
       <q-list class="col-6 q-mt-lg">
         <div class="text-h4">Trilhas de vagas</div>
         <q-separator class="q-mt-sm q-mb-lg" />
-        <div v-for="(item, index) in myRails.vagas" :key="index" class="q-mb-sm">
+        <div v-for="(item, index) in myRails" :key="index" class="q-mb-sm">
           <q-item class="bg-grey-1">
             <div class="flex row items-center justify-between q-col-gutter-lg">
               <div class="col-md-1 col-sm-2">
@@ -56,6 +56,7 @@
 </template>
 
 <script>
+import { db } from 'src/boot/firebase'
 export default {
   name: 'PageRailsList',
   data: () => {
@@ -64,49 +65,23 @@ export default {
       pageSection: 'Trilhas',
       pageDescription: 'Lista',
       pageIcon: 'edit_road',
-      myRails: {
-        vagas: [
-          {
-            id: 1,
-            empresa: {
-              name: 'Code2Yoou'
-            },
-            name: 'Front-end Vue.js com foco em testes',
-            status: 0,
-            abstract: 'Contratação de desenvolvedor front-end para desenvolver testes automatizados em sistemas/aplicações criadas com Vue.js. O caminho proposto permitirá que você alcance um nível intermediário na criação de testes unitarios com foco na ferramenta JEST. O conhecimento mínimo de Javascript e / ou Typescript é um pré-requisito.',
-            analytics: {
-              started: 110,
-              finished: 50
-            }
-          },
-          {
-            id: 2,
-            empresa: {
-              name: 'SimpleWare'
-            },
-            name: 'Assistente de Dev. de Softwares Embarcados',
-            status: 2,
-            abstract: 'Nesta vaga você terá a oportunidade de auxiliar o desenvolvedor pleno e aprender:  Desenvolvimento de software C/C++, Sistema Linux, Linux embarcado, Uso de equipamentos embarcado (Raspberry, Jetson, NUC Intel, etc), Desenvolver Habilidades de trabalho em Equipe',
-            analytics: {
-              started: 110,
-              finished: 50
-            }
-          },
-          {
-            id: 3,
-            empresa: {
-              name: 'IAK9 Tech'
-            },
-            name: 'Ass. de programação básico HTML, CSS e Javascript',
-            status: 2,
-            abstract: 'Empresa está com vaga aberta para Menor Aprendiz. Atividades: O(A) Jovem Aprendiz realizará a triagem para apoio na solução:, Desenvolvimento de interfaces web responsivas para browser desktop e celulares, Desenvolvimento elementos visuais de páginas HTML com imagens, CSS, Javascript, Desenvolvimento de serviços com API REST, uso de cache e banco de dados, Desenvolvimento de testes automáticos.',
-            analytics: {
-              started: 110,
-              finished: 50
-            }
-          }
-        ],
-        jobs: []
+      myRails: []
+    }
+  },
+  async mounted () {
+    this.railsList()
+  },
+  methods: {
+    async railsList () {
+      try {
+        const endpoint = 'myRails/vagas'
+        const response = await db.ref(endpoint)
+
+        response.on('value', (snapshot) => {
+          this.myRails = snapshot.val()
+        })
+      } catch (error) {
+        console.table(error)
       }
     }
   }

@@ -62,6 +62,7 @@
 </template>
 
 <script>
+import { db } from 'src/boot/firebase'
 export default {
   name: 'PageProfile',
   data: () => {
@@ -71,18 +72,23 @@ export default {
       pageDescription: 'Detalhe da sua empresa',
       pageIcon: 'store_mall_directory',
 
-      userDetails: {
-        id: 1,
-        name: 'Code4You',
-        surname: '',
-        category: 'empresa',
-        about: 'A nossa paixão na Code 4you é facilitar a rotina das pessoas, tornando seus sites mais  convenientes, utilizando inteligência e tecnologia. Venha fazer parte da startup que mais cresce na região.  ',
-        imgUrls: ['https://firebasestorage.googleapis.com/v0/b/hackccr-a3185.appspot.com/o/empresa%2Flogo-300x200.png?alt=media&token=615e3303-6c47-43fe-a0dd-7b7c0fa52490'],
-        social: [
-          { name: 'Facebook', url: 'www.facebook.com' },
-          { name: 'Linkedin', url: 'www.linkedin.com' },
-          { name: 'Instagram', url: 'www.instagram.com' }
-        ]
+      userDetails: {}
+    }
+  },
+  async mounted () {
+    this.getMyCompany()
+  },
+  methods: {
+    async getMyCompany () {
+      try {
+        const endpoint = 'companyLoged'
+        const response = await db.ref(endpoint)
+
+        response.on('value', (snapshot) => {
+          this.userDetails = snapshot.val()
+        })
+      } catch (error) {
+        console.table(error)
       }
     }
   }
