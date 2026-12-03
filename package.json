@@ -15,7 +15,7 @@
     "core-js": "^3.8.2",
     "firebase": "^8.2.2",
     "lodash": "^4.17.20",
-    "quasar": "^1.0.0"
+    "quasar": "^2.32.2"
   },
   "devDependencies": {
     "@quasar/app": "^2.0.0",
